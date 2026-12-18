@@ -1,0 +1,59 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:Parcial3_GaleriaMusical_LeonardoVentura.ViewModels"
+             xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+             x:Class="Parcial3_GaleriaMusical_LeonardoVentura.MainPage">
+
+    <ContentPage.BindingContext>
+        <vm:MusicPlayerViewModel x:Name="ViewModel"/>
+    </ContentPage.BindingContext>
+
+    <Grid RowDefinitions="Auto,150,Auto,*,Auto" Padding="20" RowSpacing="15" BackgroundColor="{AppThemeBinding Light={StaticResource BackgroundLight}, Dark={StaticResource BackgroundDark}}">
+
+       
+        <toolkit:MediaElement x:Name="MediaPlayer" Grid.Row="0" HeightRequest="0" ShouldAutoPlay="False" ShouldShowPlaybackControls="False"/>
+
+        <Label Grid.Row="0" Text="🎵 Galería Musical" Style="{StaticResource TitleStyle}" HorizontalOptions="Center" Margin="0,10,0,0"/>
+
+        <!-- VISUALIZADOR (GraphicsView) -->
+        <Frame Grid.Row="1" Style="{StaticResource CardStyle}" Padding="0">
+            <GraphicsView x:Name="VisualizerCanvas" BackgroundColor="#121212"/>
+        </Frame>
+
+        <!-- Información de Canción -->
+        <Frame Grid.Row="2" Style="{StaticResource CardStyle}">
+            <VerticalStackLayout Spacing="5">
+                <Label Text="REPRODUCIENDO AHORA" FontSize="12" TextColor="{StaticResource PrimaryLight}" FontAttributes="Bold" HorizontalOptions="Center"/>
+                <Label Text="{Binding CurrentSongTitle}" FontSize="18" TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}" FontAttributes="Bold" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Lista de Canciones (CollectionView) -->
+        <CollectionView Grid.Row="3" ItemsSource="{Binding Songs}" SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame Style="{StaticResource CardStyle}" Margin="0,5">
+                        <Frame.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding Source={x:Reference ViewModel}, Path=SelectSongCommand}" CommandParameter="{Binding .}"/>
+                        </Frame.GestureRecognizers>
+                        <Grid ColumnDefinitions="*,Auto">
+                            <VerticalStackLayout Grid.Column="0">
+                                <Label Text="{Binding Title}" FontSize="16" FontAttributes="Bold" TextColor="{AppThemeBinding Light={StaticResource TextLight}, Dark={StaticResource TextDark}}"/>
+                                <Label Text="{Binding Artist}" FontSize="14" TextColor="Gray"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="▶" FontSize="20" TextColor="{StaticResource PrimaryLight}" VerticalOptions="Center"/>
+                        </Grid>
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Controles de Reproducción -->
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto,*" ColumnSpacing="20">
+            <Button Grid.Column="0" Text="⏹" Command="{Binding StopCommand}" Style="{StaticResource PrimaryButtonStyle}" BackgroundColor="#E74C3C" WidthRequest="60" HorizontalOptions="End"/>
+            <Button Grid.Column="1" Text="{Binding PlayPauseIcon}" Command="{Binding PlayPauseCommand}" Style="{StaticResource PrimaryButtonStyle}" WidthRequest="80"/>
+            <Button Grid.Column="2" Text="⏭" Command="{Binding NextCommand}" Style="{StaticResource PrimaryButtonStyle}" BackgroundColor="#3498DB" WidthRequest="60" HorizontalOptions="Start"/>
+        </Grid>
+    </Grid>
+</ContentPage>

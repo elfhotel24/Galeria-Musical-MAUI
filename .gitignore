@@ -1,0 +1,12 @@
+﻿.vs/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+AppPackages/
+BundleArtifacts/
+*.apk
+*.aab
+*.ipa
+*.log
